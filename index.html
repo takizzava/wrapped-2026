@@ -82,41 +82,53 @@ h1{max-width:13ch;letter-spacing:-.055em}
 @keyframes float{0%,100%{transform:translateY(0) rotate(12deg)}50%{transform:translateY(-13px) rotate(7deg)}}
 @keyframes orbit{to{transform:translate(-12%,-10%) scale(1.11)}}
 @media(max-width:540px){.card{padding:24px 21px;min-height:64svh}.decor{right:11%;font-size:4.7rem}.number{font-size:clamp(2.6rem,12vw,4.8rem)}h1{font-size:clamp(2.08rem,9.5vw,3rem)}}
-/* The finale is a silent two-cat gig. */
+/* Keep controls close on short screens and preserve card content at narrow widths. */
+body{display:block}
+.shell{width:min(100%,1120px);min-height:100svh;margin-inline:auto;display:flex;flex-direction:column;justify-content:center;padding:clamp(12px,3vw,32px)}
+.top{margin-bottom:clamp(6px,1.8vh,18px)}
+.progress{margin-bottom:clamp(7px,1.6vh,12px);gap:clamp(3px,.5vw,6px)}
+.card{min-height:clamp(360px,calc(100svh - 172px),590px);padding:clamp(20px,5vw,60px);justify-content:center}
+.kicker{margin-bottom:clamp(14px,3vh,28px)}
+.copy{margin:0;min-width:0}
+h1{font-size:clamp(2rem,7.3vw,5.75rem);hyphens:auto}
+.number{font-size:clamp(2.6rem,10vw,8rem);letter-spacing:-.07em}
+.nav{margin-top:clamp(8px,2vh,16px)}
+.nav button{min-width:0;white-space:nowrap}
+.card[data-slide="3"] .number{font-size:clamp(2.55rem,9vw,6.6rem)}
+.card[data-slide="10"] .decor{opacity:.13}
+@media(max-width:540px){
+  .card{padding:clamp(16px,5vw,25px);border-radius:18px}
+  .card::after{right:-19%;bottom:-19%}
+  .top{font-size:clamp(.65rem,2.8vw,.74rem);letter-spacing:0}
+  h1{font-size:clamp(1.95rem,8.6vw,2.9rem);max-width:15ch}
+  p{font-size:clamp(.95rem,3.8vw,1.1rem);margin-top:.74em}
+  .number{font-size:clamp(2.45rem,11vw,4.6rem)}
+  .details{margin-top:13px;gap:6px}
+  .detail{padding:7px 9px}
+  .nav button{min-height:44px;font-size:.88rem}
+}
+@media(max-height:460px) and (orientation:landscape){
+  .shell{justify-content:flex-start;padding-block:8px}
+  .card{min-height:235px;padding-block:14px}
+  .kicker{margin-bottom:8px}
+  h1{font-size:clamp(1.9rem,6.6vh,3rem)}
+  .number{font-size:clamp(2.2rem,11vh,4.5rem)}
+  p{margin-top:.5em}
+}
+.card.finale{display:grid;place-items:stretch;padding:0;background:#130b26}
+.card.finale::before,.card.finale::after,.card.finale .decor,.card.finale .kicker,.card.finale .copy{display:none}
 .cat-stage[hidden]{display:none}
-.card.finale{display:grid;place-items:center;min-height:clamp(465px,63svh,620px);background:radial-gradient(ellipse at 29% 42%,#9e317baa,transparent 55%),radial-gradient(ellipse at 79% 31%,#7644dfbb,transparent 53%),#24113c}
-.card.finale .decor,.card.finale .kicker,.card.finale .copy{display:none}
-.cat-stage{width:min(100%,660px);position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:3%;padding:12% 2% 5%;isolation:isolate}
-.cat-stage::before{content:"";position:absolute;z-index:-1;inset:-9% -8% 0;background:repeating-conic-gradient(from 220deg at 50% 105%,transparent 0deg 14deg,#fbd0ff21 15deg 23deg,transparent 25deg 43deg);mask-image:radial-gradient(ellipse,#000 20%,transparent 72%);animation:lights 4s ease-in-out infinite alternate}
-.cat{--fur:#ffb773;--inner:#f48da3;--instrument:#de6fff;--tilt:-13deg;position:relative;isolation:isolate;aspect-ratio:1/1.16;filter:drop-shadow(0 11px 8px #150a29a0);animation:cat-in .8s cubic-bezier(.16,1,.3,1) both}
-.cat.cool{--fur:#d4cbfa;--inner:#bf8bce;--instrument:#bffc84;--tilt:14deg;animation-delay:.11s}
-.cat-body{position:absolute;inset:47% 20% 6%;background:#272030;border:3px solid #150e24;border-radius:38% 38% 26% 26%;transform:rotate(var(--tilt));box-shadow:inset 8px -6px #ffffff12}
-.cat-body::after{content:"✦";position:absolute;inset:25% 0 auto;text-align:center;color:#fff4e5;font-size:clamp(14px,4vw,36px)}
-.cat-head{position:absolute;z-index:2;inset:19% 8% 31%;background:var(--fur);border:3px solid #21152b;border-radius:46% 46% 44% 44%;transform-origin:50% 87%;animation:headbang 1.15s ease-in-out infinite;box-shadow:inset 0 -7px #8c4c792c}
-.cool .cat-head{animation-delay:-.36s}
-.cat-ear{position:absolute;z-index:-1;top:-23%;left:0;width:34%;height:62%;background:var(--fur);clip-path:polygon(5% 0,95% 58%,23% 100%);transform:rotate(-8deg)}
-.cat-ear::after{content:"";position:absolute;inset:21% 28% 27% 18%;background:var(--inner);clip-path:polygon(0 0,100% 68%,10% 100%)}
-.cat-ear.right{left:auto;right:0;transform:scaleX(-1) rotate(-8deg)}
-.shades{position:absolute;inset:27% 8% auto;display:flex;justify-content:space-between}
-.shades::before{content:"";position:absolute;left:34%;right:34%;top:24%;height:25%;background:#22192b}
-.shades i{width:45%;aspect-ratio:1.55;border:2px solid #35263f;border-radius:13% 13% 42% 34%;background:linear-gradient(134deg,#261939 25%,#d6a5ff 28% 34%,#76609a 36% 42%,#281d3a 44% 72%,#533967);box-shadow:inset 0 -4px #0005}
-.cat-nose{position:absolute;left:46%;top:61%;width:9%;height:8%;background:#513147;border-radius:45% 45% 80% 80%}
-.cat-mouth{position:absolute;left:42%;top:69%;width:17%;height:12%;border-bottom:2px solid #513147;border-radius:50%}
-.guitar{position:absolute;z-index:3;inset:52% 12% 14%;transform:rotate(-27deg);animation:strum 1.15s ease-in-out infinite}
-.cool .guitar{transform:rotate(24deg) scaleX(-1);animation:none}
-.guitar::before{content:"";position:absolute;inset:29% 0 auto 34%;height:18%;background:repeating-linear-gradient(90deg,transparent 0 12%,#dcc0bb 13% 15%),#79526d;border:2px solid #21152b;border-radius:4px}
-.guitar::after{content:"";position:absolute;inset:11% 50% 14% 0;background:var(--instrument);border:3px solid #21152b;border-radius:37% 27% 43% 38%;box-shadow:inset 6px -5px #32134466}
-.cat-paw{position:absolute;z-index:4;left:29%;top:66%;width:17%;height:10%;border:2px solid #21152b;border-radius:48%;background:var(--fur);animation:paw .38s ease-in-out infinite alternate}
-.cool .cat-paw{left:58%;animation-delay:-.22s}
-.spark{position:absolute;z-index:5;color:#f9ddff;font-size:clamp(13px,3vw,30px);animation:sparkle 2s ease-in-out infinite alternate}
-.spark.one{left:4%;top:18%}.spark.two{right:7%;top:9%;animation-delay:-.8s}.spark.three{left:49%;bottom:18%;color:#e9ff9f;animation-delay:-1.3s}
-@keyframes cat-in{from{opacity:0;transform:translateY(25px) scale(.8)}to{opacity:1;transform:none}}
-@keyframes headbang{0%,100%{transform:rotate(-9deg) translateY(-2%)}45%{transform:rotate(9deg) translateY(8%)}}
-@keyframes strum{0%,100%{transform:rotate(-25deg)}45%{transform:rotate(-32deg)}}
-@keyframes paw{to{transform:translateY(39%) rotate(9deg)}}
-@keyframes lights{to{transform:rotate(11deg) scale(1.09);opacity:.48}}
-@keyframes sparkle{from{opacity:.34;transform:scale(.73) rotate(-13deg)}to{opacity:1;transform:scale(1.14) rotate(15deg)}}
-
+.cat-stage{width:100%;height:100%;min-height:clamp(315px,calc(100svh - 172px),590px);position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#41235b,#130b26 77%)}
+.stage-art{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain;image-rendering:pixelated}
+.cat-stage{background:linear-gradient(#130b267a,#130b26ac),url("./cat-stage.png") center/cover,#130b26}
+@media(max-width:540px){.card.finale,.cat-stage{min-height:0;aspect-ratio:1.28}}
+.stage-light{position:absolute;inset:0;overflow:hidden;pointer-events:none;mix-blend-mode:screen;opacity:.68}
+.stage-light::before,.stage-light::after{content:"";position:absolute;inset:-25% -10%;transform-origin:50% 0}
+.stage-light::before{background:conic-gradient(from 147deg at 18% 0,transparent 0deg 5deg,#c674ff38 6deg 17deg,transparent 18deg 360deg);animation:sweep 3.2s ease-in-out infinite alternate}
+.stage-light::after{background:conic-gradient(from 193deg at 82% 0,transparent 0deg 3deg,#ff63ac36 4deg 15deg,transparent 16deg 360deg);animation:sweep 4.1s -.5s ease-in-out infinite alternate-reverse}
+@keyframes sweep{from{transform:rotate(-18deg)}to{transform:rotate(22deg)}}
+.stage-pixels{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+@media(max-height:460px) and (orientation:landscape){.cat-stage{min-height:235px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -129,7 +141,11 @@ h1{max-width:13ch;letter-spacing:-.055em}
 <div class="copy"><h1>Наш 2026 в сообщениях</h1><span class="number">88 623</span><p>Столько сообщений с сентября по декабрь.</p><div class="details" hidden></div></div>
 
 <span class="decor" aria-hidden="true">✳</span>
-<div class="cat-stage" role="img" aria-label="Два котёнка в тёмных очках играют на электрогитарах" hidden><div class="cat"><div class="cat-body"></div><div class="cat-head"><i class="cat-ear"></i><i class="cat-ear right"></i><div class="shades"><i></i><i></i></div><i class="cat-nose"></i><i class="cat-mouth"></i></div><div class="guitar"></div><i class="cat-paw"></i></div><div class="cat cool"><div class="cat-body"></div><div class="cat-head"><i class="cat-ear"></i><i class="cat-ear right"></i><div class="shades"><i></i><i></i></div><i class="cat-nose"></i><i class="cat-mouth"></i></div><div class="guitar"></div><i class="cat-paw"></i></div><span aria-hidden="true" class="spark one">✷</span><span aria-hidden="true" class="spark two">✦</span><span aria-hidden="true" class="spark three">✧</span></div>
+<div class="cat-stage" role="img" aria-label="Два пиксельных котёнка в тёмных очках играют на электрогитарах" hidden>
+<canvas class="stage-art" aria-hidden="true"></canvas>
+<div class="stage-light" aria-hidden="true"></div>
+<canvas class="stage-pixels" width="160" height="100" aria-hidden="true"></canvas>
+</div>
 </section>
 <nav class="nav" aria-label="Перелистывание">
 <button class="back" type="button" disabled>← Назад</button>
@@ -163,6 +179,89 @@ const count = document.querySelector(".count");
 const details = card.querySelector(".details");
 const stage = card.querySelector(".cat-stage");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const art = stage.querySelector(".stage-art");
+const pixels = stage.querySelector(".stage-pixels");
+const artContext = art.getContext("2d", { alpha: false });
+const pixelContext = pixels.getContext("2d");
+const backdrop = new Image();
+const grid = document.createElement("canvas");
+grid.width = 576;
+grid.height = 384;
+art.width = grid.width;
+art.height = grid.height;
+const source = grid.getContext("2d");
+let stageFrame;
+let stageActive = false;
+let stageReady = false;
+
+backdrop.addEventListener("load", () => {
+  source.imageSmoothingEnabled = false;
+  source.drawImage(backdrop, 0, 0, grid.width, grid.height);
+  artContext.imageSmoothingEnabled = false;
+  stageReady = true;
+  setStageRunning(stageActive);
+});
+backdrop.src = "./cat-stage.png";
+reducedMotion.addEventListener("change", () => setStageRunning(stageActive));
+
+const poses = [
+  { x: 64, y: 14, width: 215, height: 161, amplitude: 7, offset: 0 },
+  { x: 303, y: 20, width: 198, height: 160, amplitude: 8, offset: 1.8 },
+  { x: 131, y: 197, width: 55, height: 51, amplitude: 4, offset: 1.3 },
+  { x: 329, y: 204, width: 66, height: 50, amplitude: 4, offset: 2.8 }
+];
+
+const sparks = Array.from({ length: 28 }, (_, i) => ({
+  x: (i * 43 + 13) % 156 + 2,
+  y: (i * 23 + 7) % 95 + 3,
+  phase: (i * 17 % 31) / 31,
+  color: ["#ffe17d", "#f7baff", "#bfffbc", "#cb8aff"][i % 4]
+}));
+
+function rockPose({ x, y, width, height, amplitude, offset }, beat) {
+  const edge = 22;
+  for (let row = 0; row < height; row += 3) {
+    const fraction = row / height;
+    const shift = Math.round(Math.sin(beat + offset + fraction * 1.5) * Math.sin(fraction * Math.PI) * amplitude);
+    const top = y + row;
+    const thickness = Math.min(3, height - row);
+    artContext.drawImage(grid, x, top, edge, thickness, x, top, edge + shift, thickness);
+    artContext.drawImage(grid, x + edge, top, width - 2 * edge, thickness,
+      x + edge + shift, top, width - 2 * edge, thickness);
+    artContext.drawImage(grid, x + width - edge, top, edge, thickness,
+      x + width - edge + shift, top, edge - shift, thickness);
+  }
+}
+
+function renderStage(now) {
+  if (!stageActive || !stageReady) return;
+  artContext.drawImage(grid, 0, 0);
+  pixelContext.clearRect(0, 0, pixels.width, pixels.height);
+  if (reducedMotion.matches) return;
+  const time = Math.floor(now / 70) * 70;
+  const beat = time / 111;
+  poses.forEach(pose => rockPose(pose, beat));
+  for (const spark of sparks) {
+    const life = (time / 1700 + spark.phase) % 1;
+    if (life > .67) continue;
+    const y = Math.round(spark.y - life * 9);
+    pixelContext.globalAlpha = Math.sin(life / .67 * Math.PI) * .85;
+    pixelContext.fillStyle = spark.color;
+    if (life < .44) {
+      pixelContext.fillRect(spark.x - 2, y, 5, 1);
+      pixelContext.fillRect(spark.x, y - 2, 1, 5);
+    }
+    pixelContext.fillRect(spark.x, y, 1, 1);
+  }
+  pixelContext.globalAlpha = 1;
+  stageFrame = requestAnimationFrame(renderStage);
+}
+
+function setStageRunning(active) {
+  stageActive = active;
+  cancelAnimationFrame(stageFrame);
+  if (active && stageReady) stageFrame = requestAnimationFrame(renderStage);
+}
 const numberFormat = new Intl.NumberFormat("ru");
 let counterFrame;
 const back = document.querySelector(".back");
@@ -185,8 +284,10 @@ function show(position, animate = true) {
   const slide = slides[index];
   const last = index === slides.length - 1;
   card.dataset.theme = slide.theme;
+  card.dataset.slide = position;
   card.classList.toggle("finale", Boolean(slide.finale));
   stage.hidden = !slide.finale;
+  setStageRunning(Boolean(slide.finale));
   title.textContent = slide.title;
   value.textContent = slide.value ?? "";
   value.hidden = !slide.value;
