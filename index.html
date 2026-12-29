@@ -126,7 +126,7 @@ h1{font-size:clamp(2rem,7.3vw,5.75rem);hyphens:auto}
 .cat-stage[hidden]{display:none}
 .cat-stage{width:100%;height:100%;min-height:clamp(315px,calc(100svh - 172px),590px);position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#41235b,#130b26 77%)}
 .stage-art{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain;image-rendering:pixelated}
-.cat-stage{background:linear-gradient(#130b267a,#130b26ac),url("./cat-stage.png") center/cover,#130b26}
+.cat-stage{background:radial-gradient(ellipse at 50% 45%,#3a1c58,#130b26 77%)}
 @media(max-width:540px){.card.finale,.cat-stage{min-height:0;aspect-ratio:1.28}}
 .stage-light{position:absolute;inset:0;overflow:hidden;pointer-events:none;mix-blend-mode:screen;opacity:.68}
 .stage-light::before,.stage-light::after{content:"";position:absolute;inset:-25% -10%;transform-origin:50% 0}
@@ -147,7 +147,7 @@ h1{font-size:clamp(2rem,7.3vw,5.75rem);hyphens:auto}
 <div class="copy"><h1>Наш 2026 в сообщениях</h1><span class="number">88 623</span><p>Столько сообщений с сентября по декабрь.</p><div class="details" hidden></div></div>
 
 <span class="decor" aria-hidden="true">✳</span>
-<div class="cat-stage" role="img" aria-label="Два пиксельных котёнка в тёмных очках играют на электрогитарах" hidden>
+<div class="cat-stage" role="img" aria-label="Пиксельные котята Рома и Лиза играют на гитарах, прыгают и показывают рок-жесты" hidden>
 <canvas class="stage-art" aria-hidden="true"></canvas>
 <div class="stage-light" aria-hidden="true"></div>
 <canvas class="stage-pixels" width="160" height="100" aria-hidden="true"></canvas>
@@ -189,34 +189,22 @@ const art = stage.querySelector(".stage-art");
 const pixels = stage.querySelector(".stage-pixels");
 const artContext = art.getContext("2d", { alpha: false });
 const pixelContext = pixels.getContext("2d");
-const backdrop = new Image();
+const sprites = new Image();
 const grid = document.createElement("canvas");
-grid.width = 576;
-grid.height = 384;
-art.width = grid.width;
-art.height = grid.height;
+grid.width = art.width = 352;
+grid.height = art.height = 232;
 const source = grid.getContext("2d");
 let stageFrame;
 let stageActive = false;
-let stageReady = false;
+let lastTick = -1;
+let showStart = 0;
 
-backdrop.addEventListener("load", () => {
-  source.imageSmoothingEnabled = false;
-  source.drawImage(backdrop, 0, 0, grid.width, grid.height);
-  artContext.imageSmoothingEnabled = false;
-  stageReady = true;
-  setStageRunning(stageActive);
-});
-backdrop.src = "./cat-stage.png";
-reducedMotion.addEventListener("change", () => setStageRunning(stageActive));
-
-const poses = [
-  { x: 64, y: 14, width: 215, height: 161, amplitude: 7, offset: 0 },
-  { x: 303, y: 20, width: 198, height: 160, amplitude: 8, offset: 1.8 },
-  { x: 131, y: 197, width: 55, height: 51, amplitude: 4, offset: 1.3 },
-  { x: 329, y: 204, width: 66, height: 50, amplitude: 4, offset: 2.8 }
+const routine = [
+  [0, 360], [1, 150], [2, 150], [1, 150], [2, 150],
+  [1, 130], [2, 130], [1, 130], [2, 130],
+  [4, 140], [3, 380], [4, 240], [5, 1050]
 ];
-
+const duration = routine.reduce((total, [, hold]) => total + hold, 0);
 const sparks = Array.from({ length: 28 }, (_, i) => ({
   x: (i * 43 + 13) % 156 + 2,
   y: (i * 23 + 7) % 95 + 3,
@@ -224,40 +212,103 @@ const sparks = Array.from({ length: 28 }, (_, i) => ({
   color: ["#ffe17d", "#f7baff", "#bfffbc", "#cb8aff"][i % 4]
 }));
 
-function rockPose({ x, y, width, height, amplitude, offset }, beat) {
-  const edge = 22;
-  for (let row = 0; row < height; row += 3) {
-    const fraction = row / height;
-    const shift = Math.round(Math.sin(beat + offset + fraction * 1.5) * Math.sin(fraction * Math.PI) * amplitude);
-    const top = y + row;
-    const thickness = Math.min(3, height - row);
-    artContext.drawImage(grid, x, top, edge, thickness, x, top, edge + shift, thickness);
-    artContext.drawImage(grid, x + edge, top, width - 2 * edge, thickness,
-      x + edge + shift, top, width - 2 * edge, thickness);
-    artContext.drawImage(grid, x + width - edge, top, edge, thickness,
-      x + width - edge + shift, top, edge - shift, thickness);
+function buildSet() {
+  const gradient = source.createLinearGradient(0, 0, 0, 232);
+  gradient.addColorStop(0, "#10091f");
+  gradient.addColorStop(.72, "#401b62");
+  gradient.addColorStop(1, "#120c25");
+  source.fillStyle = gradient;
+  source.fillRect(0, 0, 352, 232);
+  const rect = (color, x, y, w, h) => {
+    source.fillStyle = color;
+    source.fillRect(x, y, w, h);
+  };
+  for (let x = 0; x < 352; x += 16) {
+    rect("#452760", x, 12, 12, 2);
+    rect("#2e1d49", x + 3, 7, 2, 8);
+    rect("#65447c", x + 9, 15, 2, 3);
+  }
+  for (let i = 0; i < 125; i++) {
+    rect(i % 3 === 0 ? "#7e4f94" : "#503266", (i * 71) % 352, (i * 37) % 167 + 18, 1, 1);
+  }
+  for (const [x, lamp] of [[15, "#d875ff"], [301, "#b0f890"]]) {
+    rect("#120c22", x, 78, 35, 100);
+    rect("#60446e", x + 2, 80, 31, 94);
+    rect("#201331", x + 4, 83, 27, 88);
+    rect("#463255", x + 6, 86, 23, 10);
+    for (let i = 0; i < 4; i++) rect(i === 3 ? lamp : "#ab859e", x + 8 + i * 5, 89, 2, 3);
+    for (const y of [114, 147]) {
+      for (let row = -12; row <= 12; row++) {
+        const halfWidth = Math.floor(Math.sqrt(156 - row ** 2));
+        rect("#503261", x + 17 - halfWidth, y + row, 2 * halfWidth + 1, 1);
+        if (row % 2 === 0) rect("#302041", x + 19 - halfWidth, y + row, 2 * halfWidth - 3, 1);
+      }
+      rect("#9366a8", x + 14, y - 3, 7, 7);
+      rect("#26172f", x + 15, y - 2, 5, 5);
+    }
+  }
+  rect("#a56db1", 0, 177, 352, 1);
+  for (let y = 181; y < 232; y += 6) {
+    rect(y % 4 === 1 ? "#362045" : "#49305c", 0, y, 352, 1);
   }
 }
 
+function frameAt(elapsed) {
+  let phase = elapsed % duration;
+  for (const [pose, hold] of routine) {
+    if (phase < hold) return pose;
+    phase -= hold;
+  }
+  return 0;
+}
+
 function renderStage(now) {
-  if (!stageActive || !stageReady) return;
+  if (!stageActive || !sprites.complete || !sprites.naturalWidth) return;
+  const still = reducedMotion.matches;
+  const elapsed = now - showStart;
+  const tick = Math.floor(elapsed / 33);
+  if (!still && tick === lastTick) {
+    stageFrame = requestAnimationFrame(renderStage);
+    return;
+  }
+  lastTick = tick;
+  const intro = 1350;
+  const pose = still ? 5 : elapsed < intro ? 0 : frameAt(elapsed - intro);
+  const tileWidth = sprites.naturalWidth / 3;
+  const tileHeight = sprites.naturalHeight / 2;
+  const showWidth = 246;
+  const showHeight = 208;
+  const left = (art.width - showWidth) / 2;
+  const lift = pose === 3 ? 17 : 0;
+  artContext.imageSmoothingEnabled = false;
   artContext.drawImage(grid, 0, 0);
-  pixelContext.clearRect(0, 0, pixels.width, pixels.height);
-  if (reducedMotion.matches) return;
-  const time = Math.floor(now / 70) * 70;
-  const beat = time / 111;
-  poses.forEach(pose => rockPose(pose, beat));
-  for (const spark of sparks) {
-    const life = (time / 1700 + spark.phase) % 1;
-    if (life > .67) continue;
-    const y = Math.round(spark.y - life * 9);
-    pixelContext.globalAlpha = Math.sin(life / .67 * Math.PI) * .85;
-    pixelContext.fillStyle = spark.color;
-    if (life < .44) {
-      pixelContext.fillRect(spark.x - 2, y, 5, 1);
-      pixelContext.fillRect(spark.x, y - 2, 1, 5);
+  artContext.fillStyle = "#ef94ff36";
+  artContext.fillRect(63, 191, 226, 2);
+  artContext.fillStyle = "#11081e7d";
+  artContext.fillRect(76, 195, 199, 5);
+  if (!still && elapsed < intro) {
+    for (const [part, delay, direction] of [[0, 350, -1], [1, 675, 1]]) {
+      const t = Math.max(0, Math.min(1, (elapsed - delay) / 560));
+      const offset = Math.round((1 - t) ** 2 * 37) * direction;
+      artContext.globalAlpha = t;
+      artContext.drawImage(sprites, part * tileWidth / 2, 0, tileWidth / 2, tileHeight,
+        left + part * showWidth / 2 + offset, 2, showWidth / 2, showHeight);
     }
-    pixelContext.fillRect(spark.x, y, 1, 1);
+    artContext.globalAlpha = 1;
+  } else {
+    artContext.drawImage(sprites, (pose % 3) * tileWidth, Math.floor(pose / 3) * tileHeight,
+      tileWidth, tileHeight, left, 2 - lift, showWidth, showHeight);
+  }
+  pixelContext.clearRect(0, 0, pixels.width, pixels.height);
+  if (still) return;
+  for (const spark of sparks) {
+    const life = (elapsed / 1400 + spark.phase) % 1;
+    if (life > .67) continue;
+    const y = Math.round(spark.y - life * 13);
+    pixelContext.globalAlpha = Math.sin(life / .67 * Math.PI) * .75;
+    pixelContext.fillStyle = spark.color;
+    pixelContext.fillRect(spark.x - 1, y, 3, 1);
+    pixelContext.fillRect(spark.x, y - 1, 1, 3);
   }
   pixelContext.globalAlpha = 1;
   stageFrame = requestAnimationFrame(renderStage);
@@ -266,8 +317,17 @@ function renderStage(now) {
 function setStageRunning(active) {
   stageActive = active;
   cancelAnimationFrame(stageFrame);
-  if (active && stageReady) stageFrame = requestAnimationFrame(renderStage);
+  if (active) {
+    lastTick = -1;
+    showStart = performance.now();
+    stageFrame = requestAnimationFrame(renderStage);
+  }
 }
+
+buildSet();
+sprites.addEventListener("load", () => { if (stageActive) setStageRunning(true); });
+reducedMotion.addEventListener("change", () => setStageRunning(stageActive));
+sprites.src = "./cat-sprites.png";
 const numberFormat = new Intl.NumberFormat("ru");
 let counterFrame;
 const back = document.querySelector(".back");
