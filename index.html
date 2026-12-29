@@ -272,7 +272,7 @@ function renderStage(now) {
     return;
   }
   lastTick = tick;
-  const intro = 1350;
+  const intro = 3500;
   const pose = still ? 5 : elapsed < intro ? 0 : frameAt(elapsed - intro);
   const tileWidth = sprites.naturalWidth / 3;
   const tileHeight = sprites.naturalHeight / 2;
@@ -287,12 +287,20 @@ function renderStage(now) {
   artContext.fillStyle = "#11081e7d";
   artContext.fillRect(76, 195, 199, 5);
   if (!still && elapsed < intro) {
-    for (const [part, delay, direction] of [[0, 350, -1], [1, 675, 1]]) {
-      const t = Math.max(0, Math.min(1, (elapsed - delay) / 560));
-      const offset = Math.round((1 - t) ** 2 * 37) * direction;
-      artContext.globalAlpha = t;
+    for (const [part, delay, direction] of [[0, 1150, -1], [1, 1670, 1]]) {
+      const t = Math.max(0, Math.min(1, (elapsed - delay) / 1400));
+      if (t === 0) continue;
+      const approach = 1 - (1 - t) ** 2;
+      const offset = Math.round((1 - approach) * 195) * direction;
+      const arc = Math.round(Math.sin(Math.PI * t) * 57);
+      const bounce = t > .83 ? Math.round(Math.sin((t - .83) / .17 * Math.PI) * 8) : 0;
+      const tilt = direction * (1 - t) * .32;
+      artContext.save();
+      artContext.translate(left + (part + .5) * showWidth / 2 + offset, 2 + showHeight - arc - bounce);
+      artContext.rotate(tilt);
       artContext.drawImage(sprites, part * tileWidth / 2, 0, tileWidth / 2, tileHeight,
-        left + part * showWidth / 2 + offset, 2, showWidth / 2, showHeight);
+        -showWidth / 4, -showHeight, showWidth / 2, showHeight);
+      artContext.restore();
     }
     artContext.globalAlpha = 1;
   } else {
