@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#161022">
+<title>Как только, так сразу · Итоги чата</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#141219;color:#fff9ed}
+body{margin:0;min-height:100svh;display:grid;place-items:center}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+.shell{width:min(100%,1060px);padding:24px}
+.top,.nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top{margin-bottom:20px;font-size:.73rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:9px}
+.brand b{color:#e5ff75;font-size:1.15rem}
+.progress{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-bottom:12px}
+.progress button{padding:0;border:0;background:transparent;height:14px;display:grid;align-items:center}
+.progress button::before{content:"";height:3px;border-radius:4px;background:#514951}
+.progress button.seen::before{background:#a9b467}
+.progress button[aria-current]::before{background:#e5ff75}
+.card{--paper:#e5ff75;--ink:#22172c;--accent:#5031a1;position:relative;isolation:isolate;overflow:hidden;min-height:465px;min-height:clamp(465px,63svh,620px);border-radius:26px;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,6vw,68px);touch-action:pan-y}
+.card[data-theme="rose"]{--paper:#ffc0da;--accent:#9d225e}
+.card[data-theme="lavender"]{--paper:#cbbaff;--accent:#4b288a}
+.card[data-theme="orange"]{--paper:#ffba81;--accent:#852b2b}
+.card[data-theme="cream"]{--paper:#fff1d2;--accent:#6550ab}
+.card[data-theme="night"]{--paper:#35225a;--ink:#fff5df;--accent:#f0ff95}
+.card::before,.card::after{content:"";position:absolute;z-index:-1;pointer-events:none}
+.card::before{inset:0;background-image:radial-gradient(currentColor .65px,transparent .65px);background-size:6px 6px;opacity:.1;mask-image:linear-gradient(120deg,transparent 30%,black)}
+.card::after{width:48%;aspect-ratio:1;border:1px solid currentColor;border-radius:50%;right:-18%;bottom:-42%;box-shadow:0 0 0 32px var(--paper),0 0 0 33px currentColor,0 0 0 66px var(--paper),0 0 0 67px currentColor;opacity:.18}
+.kicker{font-size:.77rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+.kicker{display:flex;align-items:center;gap:8px}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.copy{margin:24px 0;max-width:740px}
+h1{font-size:clamp(2.35rem,6.6vw,5.9rem);line-height:.98;letter-spacing:-.069em;margin:0;text-wrap:balance;font-weight:900}
+.number{display:block;color:var(--accent);font-size:clamp(3.2rem,10vw,8.5rem);line-height:.88;letter-spacing:-.09em;font-weight:900;margin:.18em 0;white-space:nowrap;font-variant-numeric:tabular-nums}
+p{font-size:clamp(1rem,2.4vw,1.35rem);line-height:1.38;margin:.9em 0 0;max-width:33ch;text-wrap:pretty}
+
+.decor{position:absolute;right:9%;top:14%;z-index:-1;font-size:clamp(2.8rem,13vw,10rem);line-height:1;color:var(--accent);opacity:.28;transform:rotate(12deg);font-weight:950}
+.nav{margin-top:16px}
+.nav button{min-height:48px;border-radius:99px;border:1px solid #625960;color:inherit;background:transparent;padding:0 17px;font-weight:750}
+.nav button:disabled{opacity:.38;cursor:default}
+.nav .next{border-color:#e5ff75;background:#e5ff75;color:#191421}
+.count{font-size:.82rem;color:#c5b9c3;font-variant-numeric:tabular-nums}
+.card.enter .copy{animation:appear .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:540px){.shell{padding:16px}.top{font-size:.63rem;margin-bottom:10px}.card{border-radius:20px;min-height:62svh}.decor{right:13%;top:13%;opacity:.19}.nav button{padding:0 12px}.kicker{font-size:.67rem}}
+@media(prefers-reduced-motion:reduce){.card.enter .copy{animation:none}}
+
+body{background:radial-gradient(ellipse at 50% 2%,#35204b,#161022 74%);background-attachment:fixed}
+.shell{width:min(100%,1120px)}
+.top{text-transform:none;letter-spacing:.04em}
+.progress{grid-template-columns:repeat(var(--steps,12),1fr)}
+.card{background:radial-gradient(ellipse at 92% 9%,#fff5,transparent 58%),var(--paper)}
+.card[data-theme="night"]{background:radial-gradient(ellipse at 92% 9%,#8a51a08a,transparent 60%),var(--paper)}
+.card::after{width:53%;right:-17%;bottom:-58%;animation:orbit 8s ease-in-out infinite alternate}
+.card::before{opacity:.15}
+.copy{position:relative;max-width:100%;margin:24px 0}
+h1{max-width:13ch;letter-spacing:-.055em}
+.number{font-size:clamp(2.9rem,11vw,8.5rem)}
+.number[hidden],.details[hidden]{display:none}
+.decor{opacity:.34;transform-origin:50% 45%;animation:float 6s ease-in-out infinite}
+.details{display:grid;gap:8px;margin-top:18px;max-width:37rem}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:6px 12px;align-items:center;padding:8px 12px;border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:13px;font-size:clamp(.84rem,2.4vw,1.08rem)}
+.detail strong{font-variant-numeric:tabular-nums}
+.detail i{grid-column:1/-1;display:block;width:var(--bar);height:4px;background:var(--accent);border-radius:5px;transform-origin:left}
+.card.enter .copy{animation:none}
+.card.enter h1,.card.enter .number,.card.enter p,.card.enter .detail{animation:appear .72s cubic-bezier(.16,1,.3,1) both}
+.card.enter .number{animation-delay:.06s}
+.card.enter p{animation-delay:.12s}
+.card.enter .detail{animation-delay:calc(.16s + var(--row)*.065s)}
+.card.enter .detail i{animation:widen .95s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.23s + var(--row)*.07s)}
+.card.enter .decor{animation:figure .95s cubic-bezier(.15,1,.3,1) both,float 6s .95s ease-in-out infinite}
+.nav button{transition:transform .2s,background .2s}
+.nav button:active{transform:scale(.94)}
+@keyframes appear{from{opacity:0;transform:translateY(calc(var(--direction,1)*18px));filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+@keyframes widen{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes figure{from{opacity:0;transform:scale(.6) rotate(-17deg)}to{opacity:.34;transform:scale(1) rotate(12deg)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(12deg)}50%{transform:translateY(-13px) rotate(7deg)}}
+@keyframes orbit{to{transform:translate(-12%,-10%) scale(1.11)}}
+@media(max-width:540px){.card{padding:24px 21px;min-height:64svh}.decor{right:11%;font-size:4.7rem}.number{font-size:clamp(2.6rem,12vw,4.8rem)}h1{font-size:clamp(2.08rem,9.5vw,3rem)}}
+/* The finale is a silent two-cat gig. */
+.cat-stage[hidden]{display:none}
+.card.finale{display:grid;place-items:center;min-height:clamp(465px,63svh,620px);background:radial-gradient(ellipse at 29% 42%,#9e317baa,transparent 55%),radial-gradient(ellipse at 79% 31%,#7644dfbb,transparent 53%),#24113c}
+.card.finale .decor,.card.finale .kicker,.card.finale .copy{display:none}
+.cat-stage{width:min(100%,660px);position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:3%;padding:12% 2% 5%;isolation:isolate}
+.cat-stage::before{content:"";position:absolute;z-index:-1;inset:-9% -8% 0;background:repeating-conic-gradient(from 220deg at 50% 105%,transparent 0deg 14deg,#fbd0ff21 15deg 23deg,transparent 25deg 43deg);mask-image:radial-gradient(ellipse,#000 20%,transparent 72%);animation:lights 4s ease-in-out infinite alternate}
+.cat{--fur:#ffb773;--inner:#f48da3;--instrument:#de6fff;--tilt:-13deg;position:relative;isolation:isolate;aspect-ratio:1/1.16;filter:drop-shadow(0 11px 8px #150a29a0);animation:cat-in .8s cubic-bezier(.16,1,.3,1) both}
+.cat.cool{--fur:#d4cbfa;--inner:#bf8bce;--instrument:#bffc84;--tilt:14deg;animation-delay:.11s}
+.cat-body{position:absolute;inset:47% 20% 6%;background:#272030;border:3px solid #150e24;border-radius:38% 38% 26% 26%;transform:rotate(var(--tilt));box-shadow:inset 8px -6px #ffffff12}
+.cat-body::after{content:"✦";position:absolute;inset:25% 0 auto;text-align:center;color:#fff4e5;font-size:clamp(14px,4vw,36px)}
+.cat-head{position:absolute;z-index:2;inset:19% 8% 31%;background:var(--fur);border:3px solid #21152b;border-radius:46% 46% 44% 44%;transform-origin:50% 87%;animation:headbang 1.15s ease-in-out infinite;box-shadow:inset 0 -7px #8c4c792c}
+.cool .cat-head{animation-delay:-.36s}
+.cat-ear{position:absolute;z-index:-1;top:-23%;left:0;width:34%;height:62%;background:var(--fur);clip-path:polygon(5% 0,95% 58%,23% 100%);transform:rotate(-8deg)}
+.cat-ear::after{content:"";position:absolute;inset:21% 28% 27% 18%;background:var(--inner);clip-path:polygon(0 0,100% 68%,10% 100%)}
+.cat-ear.right{left:auto;right:0;transform:scaleX(-1) rotate(-8deg)}
+.shades{position:absolute;inset:27% 8% auto;display:flex;justify-content:space-between}
+.shades::before{content:"";position:absolute;left:34%;right:34%;top:24%;height:25%;background:#22192b}
+.shades i{width:45%;aspect-ratio:1.55;border:2px solid #35263f;border-radius:13% 13% 42% 34%;background:linear-gradient(134deg,#261939 25%,#d6a5ff 28% 34%,#76609a 36% 42%,#281d3a 44% 72%,#533967);box-shadow:inset 0 -4px #0005}
+.cat-nose{position:absolute;left:46%;top:61%;width:9%;height:8%;background:#513147;border-radius:45% 45% 80% 80%}
+.cat-mouth{position:absolute;left:42%;top:69%;width:17%;height:12%;border-bottom:2px solid #513147;border-radius:50%}
+.guitar{position:absolute;z-index:3;inset:52% 12% 14%;transform:rotate(-27deg);animation:strum 1.15s ease-in-out infinite}
+.cool .guitar{transform:rotate(24deg) scaleX(-1);animation:none}
+.guitar::before{content:"";position:absolute;inset:29% 0 auto 34%;height:18%;background:repeating-linear-gradient(90deg,transparent 0 12%,#dcc0bb 13% 15%),#79526d;border:2px solid #21152b;border-radius:4px}
+.guitar::after{content:"";position:absolute;inset:11% 50% 14% 0;background:var(--instrument);border:3px solid #21152b;border-radius:37% 27% 43% 38%;box-shadow:inset 6px -5px #32134466}
+.cat-paw{position:absolute;z-index:4;left:29%;top:66%;width:17%;height:10%;border:2px solid #21152b;border-radius:48%;background:var(--fur);animation:paw .38s ease-in-out infinite alternate}
+.cool .cat-paw{left:58%;animation-delay:-.22s}
+.spark{position:absolute;z-index:5;color:#f9ddff;font-size:clamp(13px,3vw,30px);animation:sparkle 2s ease-in-out infinite alternate}
+.spark.one{left:4%;top:18%}.spark.two{right:7%;top:9%;animation-delay:-.8s}.spark.three{left:49%;bottom:18%;color:#e9ff9f;animation-delay:-1.3s}
+@keyframes cat-in{from{opacity:0;transform:translateY(25px) scale(.8)}to{opacity:1;transform:none}}
+@keyframes headbang{0%,100%{transform:rotate(-9deg) translateY(-2%)}45%{transform:rotate(9deg) translateY(8%)}}
+@keyframes strum{0%,100%{transform:rotate(-25deg)}45%{transform:rotate(-32deg)}}
+@keyframes paw{to{transform:translateY(39%) rotate(9deg)}}
+@keyframes lights{to{transform:rotate(11deg) scale(1.09);opacity:.48}}
+@keyframes sparkle{from{opacity:.34;transform:scale(.73) rotate(-13deg)}to{opacity:1;transform:scale(1.14) rotate(15deg)}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top"><span class="brand"><b aria-hidden="true">✦</b> Итоги переписки</span><span>Сентябрь — декабрь</span></header>
+<nav class="progress" aria-label="Экраны"></nav>
+<section class="card" data-theme="lime" aria-live="polite" aria-atomic="true">
+<span class="kicker">Telegram Wrapped</span>
+<div class="copy"><h1>Наш 2026 в сообщениях</h1><span class="number">88 623</span><p>Столько сообщений с сентября по декабрь.</p><div class="details" hidden></div></div>
+
+<span class="decor" aria-hidden="true">✳</span>
+<div class="cat-stage" role="img" aria-label="Два котёнка в тёмных очках играют на электрогитарах" hidden><div class="cat"><div class="cat-body"></div><div class="cat-head"><i class="cat-ear"></i><i class="cat-ear right"></i><div class="shades"><i></i><i></i></div><i class="cat-nose"></i><i class="cat-mouth"></i></div><div class="guitar"></div><i class="cat-paw"></i></div><div class="cat cool"><div class="cat-body"></div><div class="cat-head"><i class="cat-ear"></i><i class="cat-ear right"></i><div class="shades"><i></i><i></i></div><i class="cat-nose"></i><i class="cat-mouth"></i></div><div class="guitar"></div><i class="cat-paw"></i></div><span aria-hidden="true" class="spark one">✷</span><span aria-hidden="true" class="spark two">✦</span><span aria-hidden="true" class="spark three">✧</span></div>
+</section>
+<nav class="nav" aria-label="Перелистывание">
+<button class="back" type="button" disabled>← Назад</button>
+<span class="count" aria-hidden="true">01 / 12</span>
+<button class="next" type="button">Дальше →</button>
+</nav>
+</main>
+<script>
+const slides = [
+  { title: "Наш 2026 в сообщениях", value: "88 623", count: 88623, caption: "Столько сообщений с сентября по декабрь.", label: "Telegram Wrapped", theme: "lime", symbol: "✳" },
+  { title: "Почти поровну", caption: "Из всех сообщений Лиза написала 51%, Рома — 49%.", label: "Два автора", theme: "rose", symbol: "✿", rows: [["Лиза","45 307",100],["Рома","43 316",96]] },
+  { title: "Октябрь разогнался", caption: "На октябрь пришлась 37% всей переписки.", label: "Сообщения по месяцам", theme: "lavender", symbol: "↗", rows: [["Сентябрь","11 342",35],["Октябрь","32 764",100],["Ноябрь","29 783",91],["Декабрь","14 734",45]] },
+  { title: "Всего один тихий день", value: "99 из 100", caption: "Из ста календарных дней между первым и последним сообщениями вы переписывались в девяносто девяти.", label: "Как часто вы писали", theme: "cream", symbol: "✦" },
+  { title: "После девяти", value: "8 205", count: 8205, caption: "Столько сообщений набралось с девяти до десяти вечера. Это самый разговорчивый час.", label: "Часы пик", theme: "night", symbol: "◴" },
+  { title: "Почти две тысячи за сутки", value: "1 958", count: 1958, caption: "Столько сообщений за самые разговорчивые сутки. Это примерно вдвое больше среднего за день.", label: "Рекорд за сутки", theme: "orange", symbol: "↗" },
+  { title: "Эмодзи года", value: "😤 × 614", caption: "Вот кто чаще всего появлялся в тексте сообщений.", label: "Реакция на всё", theme: "rose", symbol: "✦", rows: [["😤","614",100],["😭","366",60],["🙏","291",47]] },
+  { title: "Рома Рома Роман", caption: "Лиза отправила «рома рома роман» отдельным сообщением 30 раз. Рома написал эту же фразу один раз.", label: "Перекличка", theme: "lime", symbol: "❞", rows: [["Лиза","30 раз"],["Рома","1 раз"]] },
+  { title: "Как только, так сразу", value: "17 раз", caption: "Фраза прожила в чате с сентября по декабрь. Девять раз её написал Рома, восемь — Лиза.", label: "Фраза на двоих", theme: "lavender", symbol: "❋" },
+  { title: "Разговорник", caption: "Сколько раз каждая фраза была отдельным сообщением.", label: "Фразы, которые вернулись", theme: "cream", symbol: "❞", rows: [["«давай давай»","69"],["«доброе утро»","60"],["«пу пу пу»","24 · все Рома"]] },
+  { title: "Когда слов мало", caption: "Фото, видео и голосовые за четыре месяца.", label: "Чат в картинках и звуке", theme: "orange", symbol: "✸", rows: [["Фото","9 935",100],["Видео","1 960",20],["Голосовые","447",5]] },
+  { title: "Котята-рокеры", theme: "night", finale: true }
+];
+
+const card = document.querySelector(".card");
+const title = card.querySelector("h1");
+const value = card.querySelector(".number");
+const caption = card.querySelector("p");
+const kicker = card.querySelector(".kicker");
+const decor = card.querySelector(".decor");
+const count = document.querySelector(".count");
+const details = card.querySelector(".details");
+const stage = card.querySelector(".cat-stage");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const numberFormat = new Intl.NumberFormat("ru");
+let counterFrame;
+const back = document.querySelector(".back");
+const next = document.querySelector(".next");
+const progress = document.querySelector(".progress");
+let index = 0;
+progress.style.setProperty("--steps", slides.length);
+const dots = slides.map((slide, position) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.setAttribute("aria-label", `Экран ${position + 1}. ${slide.title}`);
+  button.addEventListener("click", () => show(position));
+  progress.append(button);
+  return button;
+});
+
+function show(position, animate = true) {
+  card.style.setProperty("--direction", position < index ? -1 : 1);
+  index = position;
+  const slide = slides[index];
+  const last = index === slides.length - 1;
+  card.dataset.theme = slide.theme;
+  card.classList.toggle("finale", Boolean(slide.finale));
+  stage.hidden = !slide.finale;
+  title.textContent = slide.title;
+  value.textContent = slide.value ?? "";
+  value.hidden = !slide.value;
+  caption.textContent = slide.caption ?? "";
+  details.hidden = !slide.rows;
+  details.replaceChildren(...(slide.rows ?? []).map(([label, amount, width], i) => {
+    const row = document.createElement("div");
+    row.className = "detail";
+    row.style.setProperty("--row", i);
+    const name = document.createElement("span");
+    name.textContent = label;
+    const total = document.createElement("strong");
+    total.textContent = amount;
+    row.append(name, total);
+    if (width) {
+      const bar = document.createElement("i");
+      bar.setAttribute("aria-hidden", "true");
+      bar.style.setProperty("--bar", width + "%");
+      row.append(bar);
+    }
+    return row;
+  }));
+  cancelAnimationFrame(counterFrame);
+  if (animate && slide.count && !reducedMotion.matches) {
+    const started = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - started) / 760);
+      value.textContent = numberFormat.format(Math.round(slide.count * (1 - (1 - t) ** 3)));
+      if (t < 1) counterFrame = requestAnimationFrame(tick);
+    };
+    counterFrame = requestAnimationFrame(tick);
+  }
+  kicker.textContent = slide.label ?? "";
+  decor.textContent = slide.symbol ?? "";
+  count.textContent = `${String(index + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+  back.disabled = index === 0;
+  next.textContent = last ? "С начала ↺" : "Дальше →";
+  dots.forEach((dot, item) => {
+    dot.classList.toggle("seen", item < index);
+    if (item === index) dot.setAttribute("aria-current", "step");
+    else dot.removeAttribute("aria-current");
+  });
+  card.classList.remove("enter");
+  if (animate) {
+    requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add("enter")));
+  }
+}
+
+function move(delta) {
+  const position = index + delta;
+  if (position >= 0 && position < slides.length) show(position);
+}
+back.addEventListener("click", () => move(-1));
+next.addEventListener("click", () => index === slides.length - 1 ? show(0) : move(1));
+document.addEventListener("keydown", (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key === "ArrowRight") move(1);
+  if (event.key === "ArrowLeft") move(-1);
+});
+let start;
+card.addEventListener("touchstart", (event) => { start = event.changedTouches[0]; }, { passive: true });
+card.addEventListener("touchend", (event) => {
+  if (!start) return;
+  const touch = event.changedTouches[0];
+  const dx = touch.clientX - start.clientX;
+  const dy = touch.clientY - start.clientY;
+  start = undefined;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) move(dx < 0 ? 1 : -1);
+}, { passive: true });
+card.addEventListener("touchcancel", () => { start = undefined; });
+show(0);
+</script>
+</body>
+</html>
